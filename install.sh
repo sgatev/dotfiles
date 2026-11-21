@@ -27,6 +27,9 @@ brew_install ghostty
 mkdir -p ~/.config && ln -f -s $DOTFILES/config/ghostty ~/.config/
 git_install https://github.com/sahaj-b/ghostty-cursor-shaders ~/.config/ghostty/shaders
 
+# Rex
+mkdir -p ~/.config && ln -f -s $DOTFILES/config/rex ~/.config/
+
 # bash ≥ 4.2 needed for https://github.com/gs/tmux-agent-status
 brew_install bash
 

@@ -1,5 +1,5 @@
 # Ensure that a tmux session is attached.
-if [ -z "$TMUX" ]; then; tmux new -A -s tmux; fi
+# if [ -z "$TMUX" ]; then; tmux new -A -s tmux; fi
 
 # Runtime state which zsh would otherwise write next to this file, and so into
 # the dotfiles repository.
