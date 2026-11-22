@@ -1,9 +1,28 @@
+-- Split the pane, opening the new one to the left.
+rex.bind("ctrl+cmd+h", "pane.split", { direction = "left" })
+rex.bind("ctrl+cmd+left", "pane.split", { direction = "left" })
+
+-- Split the pane, opening the new one to the right.
+rex.bind("ctrl+cmd+l", "pane.split", { direction = "right" })
+rex.bind("ctrl+cmd+right", "pane.split", { direction = "right" })
+
+-- Split the pane, opening the new one above.
+rex.bind("ctrl+cmd+k", "pane.split", { direction = "up" })
+rex.bind("ctrl+cmd+up", "pane.split", { direction = "up" })
+
+-- Split the pane, opening the new one below.
+rex.bind("ctrl+cmd+j", "pane.split", { direction = "down" })
+rex.bind("ctrl+cmd+down", "pane.split", { direction = "down" })
+
+-- Zoom the pane to fill its window, or restore it if it is already zoomed.
+rex.bind("ctrl+cmd+enter", "pane.zoom")
+
 -- Focus the pane to the left.
-rex.bind("ctrl+l", "pane.focus.left")
+rex.bind("ctrl+h", "pane.focus.left")
 rex.bind("ctrl+left", "pane.focus.left")
 
 -- Focus the pane to the right.
-rex.bind("ctrl+h", "pane.focus.right")
+rex.bind("ctrl+l", "pane.focus.right")
 rex.bind("ctrl+right", "pane.focus.right")
 
 -- Focus the pane above.
