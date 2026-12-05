@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
-# Switches Ghostty, tmux, zsh and Neovim between dark (Nord) and light (Rose Pine
-# Dawn) themes.
+# Switches Ghostty, tmux, zsh and Neovim between dark (Nord) and light
+# (Foxberry, https://github.com/miskiewiczm/foxberry) themes. Foxberry is cloned
+# into ~/.local/share/foxberry by install.sh.
 #
 # Claude Code is left alone: its dark-ansi theme takes its colors from the
 # terminal palette, so it already follows the switch, while light-ansi prints
@@ -43,14 +44,12 @@ mkdir -p "$state"
 # fzf's colors start from its 'light' or 'dark' base scheme, which covers the
 # ones not listed, such as the scrollbar and separators.
 if [ "$theme" = light ]; then
-  # Rose Pine has no green, and puts its blue "pine" in the green slots, so
-  # additions in diffs and other success output look blue. Replaced with a
-  # muted green which keeps 4.5:1 contrast against the background.
-  write ghostty 'theme = Rose Pine Dawn
-palette = 2=#4a7c59
-palette = 10=#4a7c59'
-  write bat '--theme=rose-pine-dawn'
-  write fzf '--color=light,fg:#797593,bg:#faf4ed,hl:#d7827e,fg+:#575279,bg+:#f2e9e1,hl+:#d7827e,border:#dfdad9,header:#286983,gutter:#faf4ed,spinner:#ea9d34,info:#56949f,pointer:#907aa9,marker:#b4637a,prompt:#797593'
+  # An absolute path, as the theme isn't in Ghostty's themes directory.
+  write ghostty "theme = $HOME/.local/share/foxberry/themes/ghostty/Foxberry"
+  write bat '--theme=Foxberry'
+  # The dark colors below, passed through Foxberry's mapping of Nord colors
+  # for a light background, on Foxberry's terminal background.
+  write fzf '--color=light,bg+:#E5E9F0,bg:#E5E9F0,spinner:#5374B3,hl:#6A7488,fg:#3B4252,header:#6A7488,info:#5374B3,pointer:#5374B3,marker:#5374B3,fg+:#3B4252,prompt:#5374B3,hl+:#5374B3'
 else
   write ghostty 'theme = Nord'
   write bat '--theme=Nord'

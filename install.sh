@@ -20,6 +20,9 @@ function git_install {
 }
 
 mkdir -p ~/.config && ln -f -s $DOTFILES/config/bin ~/.config/
+# https://github.com/miskiewiczm/foxberry, the light theme of `theme`, which
+# Ghostty, bat and Neovim read from here.
+git_install https://github.com/miskiewiczm/foxberry ~/.local/share/foxberry
 [ -e ~/.local/state/dotfiles/theme ] || $DOTFILES/config/bin/theme dark
 
 # https://ghostty.org
@@ -65,7 +68,7 @@ brew_install claude-code
 
 # https://github.com/sharkdp/bat
 brew_install bat
-git_install https://github.com/rose-pine/tm-theme ~/.config/bat/themes/rose-pine
+mkdir -p ~/.config/bat/themes && ln -f -s -n ~/.local/share/foxberry/themes/bat ~/.config/bat/themes/foxberry
 bat cache --build >/dev/null
 
 # https://bazel.build

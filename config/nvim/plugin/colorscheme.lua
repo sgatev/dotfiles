@@ -1,6 +1,18 @@
-vim.pack.add({
-  'https://github.com/gbprod/nord.nvim',
-  { src = 'https://github.com/rose-pine/neovim', name = 'rose-pine' },
+vim.pack.add({ 'https://github.com/gbprod/nord.nvim' })
+
+-- The light theme is Foxberry, which install.sh clones. It isn't a colorscheme
+-- of its own but hooks that recolor nord.nvim when 'background' is light.
+-- Its on_colors replaces nord.nvim's internal nord.utils.darken, which isn't
+-- part of nord.nvim's documented API, so a nord.nvim update can break it.
+vim.opt.runtimepath:append(vim.fn.expand('~/.local/share/foxberry/themes/neovim'))
+local has_foxberry, foxberry = pcall(require, 'foxberry')
+require('nord').setup({
+  on_colors = function()
+    if has_foxberry then foxberry.on_colors() end
+  end,
+  on_highlights = function(highlights)
+    if has_foxberry then foxberry.on_highlights(highlights) end
+  end,
 })
 
 --- Colorscheme and status line colors for each theme of ~/.config/bin/theme.
@@ -10,8 +22,9 @@ local themes = {
     statusline = { bg = '#2E3440', bright = '#D8DEE9', default = '#585b70' },
   },
   light = {
-    colorscheme = 'rose-pine-dawn',
-    statusline = { bg = '#FAF4ED', bright = '#464261', default = '#797593' },
+    colorscheme = 'nord',
+    -- Foxberry's background and its mappings of the dark colors.
+    statusline = { bg = '#ECEFF4', bright = '#3B4252', default = '#6A7488' },
   },
 }
 
