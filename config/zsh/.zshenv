@@ -32,6 +32,7 @@ prepend_path() {
     $HOMEBREW_PREFIX/bin
     $HOMEBREW_PREFIX/sbin
     $HOMEBREW_PREFIX/opt/rustup/bin # Keg-only, so cargo and rustc live here.
+    $HOME/.local/bin # Tools installed outside Homebrew, which wins on conflicts.
     $HOME/.config/bin # Scripts from the dotfiles, such as `theme`.
     $path
   )
