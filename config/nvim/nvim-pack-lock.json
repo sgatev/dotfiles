@@ -46,7 +46,7 @@
       "src": "https://github.com/MunifTanjim/nui.nvim"
     },
     "nvim-lspconfig": {
-      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "rev": "f8af3741eff36b4034edcf7f624e461ce3e0d055",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-lucid": {
@@ -58,7 +58,7 @@
       "src": "https://github.com/alexghergh/nvim-tmux-navigation"
     },
     "nvim-treesitter": {
-      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
+      "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-ufo": {
@@ -70,7 +70,7 @@
       "src": "https://github.com/stevearc/oil.nvim"
     },
     "promise-async": {
-      "rev": "119e8961014c9bfaf1487bf3c2a393d254f337e2",
+      "rev": "a1502a8d33b06cf27aa8d5b4abd4491fad7e2450",
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "trouble.nvim": {
